@@ -5,7 +5,7 @@ using UnityEngine;
 public class CameraAdapt : MonoBehaviour
 {
     #region 配置
-    // 序列化字段，用于在Unity编辑器中设置基准正交大小
+    // 序列化字段，用于在Unity编辑器中设置基准正交大小 即Size
     [SerializeField] private float baseOrthoSize = 5.4f; //基准值
     // 序列化字段，用于在Unity编辑器中设置基础宽高比
     [SerializeField] private float baseAspect = 9f / 16f; //基础比例
@@ -45,13 +45,15 @@ public class CameraAdapt : MonoBehaviour
         ScaleBackground(currentAspect);
     }
 
+
+    //orthographicSize  代表的Camera中Orthographic模式的Size
     private void AdjustCamera(float currentAspect)
     {
         // 如果当前屏幕比例小于基础比例，调整摄像机正交大小
         if (currentAspect < baseAspect)
         {
             // 根据比例调整摄像机正交大小
-            _cam.orthographicSize = baseOrthoSize * (baseOrthoSize / currentAspect);
+            _cam.orthographicSize = baseOrthoSize * (baseAspect / currentAspect);
         }
         else
         {
